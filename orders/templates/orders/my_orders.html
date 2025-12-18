@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>خریدهای من</title></head>
+<body class="p-4">
+  <div class="container">
+    <h2>خریدهای من</h2>
+    <ul>
+      {% for p in purchases %}
+        <li>{{ p.file.title }} — {{ p.final_price }} تومان — {{ p.purchase_date }}</li>
+      {% empty %}
+        <li>هیچ خریدی ثبت نشده.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body></html>

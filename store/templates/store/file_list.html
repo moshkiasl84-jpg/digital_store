@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" xmlns:ft.id>
+<head>
+    <meta charset="UTF-8">
+    <title>لیست فایل‌ها</title>
+</head>
+<body>
+
+<h1>📁 فروشگاه فایل‌های دیجیتال</h1>
+
+<!-- فیلتر بر اساس نوع فایل -->
+<form method="get">
+    <label>فیلتر بر اساس نوع فایل:</label>
+    <select name="type" onchange="this.form.submit()">
+        <option value="">همه فایل‌ها</option>
+        {% for ft in file_types %}
+            <option value="{{ ft.id }}"
+                {% if request.GET.type == ft.id|stringformat:"s" %}
+                    selected
+                {% endif %}
+            >
+                {{ ft.name }}
+            </option>
+        {% endfor %}
+    </select>
+</form>
+
+<hr>
+
+<!-- نمایش فایل‌ها -->
+{% if files %}
+    <ul>
+        {% for file in files %}
+            <li>
+                <h3>{{ file.title }}</h3>
+
+                <p>{{ file.description|truncatewords:20 }}</p>
+
+                <p>
+                    🗂 نوع فایل: {{ file.file_type.name }} |
+                    💰 قیمت: {{ file.price }} تومان
+                </p>
+
+                <a href="{% url 'file_detail' file.id %}">
+                    مشاهده جزئیات
+                </a>
+
+                {% if user.is_authenticated %}
+                    |
+                    <a href="{% url 'buy_file' file.id %}">
+                        خرید فایل
+                    </a>
+                {% else %}
+                    |
+                    <a href="{% url 'login' %}?next={% url 'file_detail' file.id %}">
+                        ورود برای خرید
+                    </a>
+                {% endif %}
+            </li>
+            <hr>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>❌ هیچ فایلی یافت نشد.</p>
+{% endif %}
+
+<!-- افزودن فایل فقط برای فروشنده -->
+{% if user.is_authenticated and user.is_seller %}
+    <p>
+        <a href="{% url 'add_file' %}">➕ افزودن فایل جدید</a>
+    </p>
+{% endif %}
+
+</body>
+</html>

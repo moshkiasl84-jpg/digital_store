@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>افزودن فایل جدید</title>
+</head>
+<body>
+
+<h1>➕ افزودن فایل دیجیتال</h1>
+
+<p>لطفاً اطلاعات فایل دیجیتال را وارد کنید:</p>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">ثبت فایل</button>
+</form>
+
+<hr>
+
+<p>
+    <a href="{% url 'file_list' %}">⬅ بازگشت به لیست فایل‌ها</a>
+</p>
+
+</body>
+</html>
