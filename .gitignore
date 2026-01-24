@@ -1,14 +1,14 @@
-# Virtual Environment
-venv/
-
-# Python cache
+# Python
 __pycache__/
+*.pyc
 
-# Database
+# Django
 db.sqlite3
+project.log
 
-# Uploaded files
-media/
-
-# Environment variables
+# Virtual env
+venv/
 .env
+
+# Media
+media/

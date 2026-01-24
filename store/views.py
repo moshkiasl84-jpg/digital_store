@@ -1,8 +1,10 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required, user_passes_test
-
 from .models import File, FileType
 from .forms import FileForm
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def file_list(request):
@@ -31,9 +33,11 @@ def add_file(request):
     if request.method == "POST":
         form = FileForm(request.POST, request.FILES)
         if form.is_valid():
-            f = form.save(commit=False)
-            f.seller = request.user
-            f.save()
+            file = form.save(commit=False)
+            file.seller = request.user
+            file.save()
+            logger.info(f"File added by seller {request.user.username}")
+
             return redirect("file_list")
     else:
         form = FileForm()
